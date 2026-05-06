@@ -1,0 +1,33 @@
+.header {
+  background: #000;
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo { display: flex; align-items: center; gap: 12px; }
+.ibm  { font-size: 18px; font-weight: 600; color: var(--ibm-blue); font-family: 'IBM Plex Mono', monospace; letter-spacing: -0.5px; }
+.sep  { color: var(--border); font-size: 20px; font-weight: 100; }
+.name { color: var(--text-primary); letter-spacing: 2px; font-weight: 300; font-size: 13px; text-transform: uppercase; }
+
+.nav  { display: flex; height: 48px; }
+.tab  {
+  padding: 0 1rem; height: 100%; display: flex; align-items: center;
+  font-size: 13px; color: var(--text-secondary); cursor: pointer;
+  border-bottom: 2px solid transparent; border-top: 2px solid transparent;
+  transition: all 0.15s;
+}
+.tab:hover         { color: var(--text-primary); background: #1a1a1a; }
+.tab.active        { color: var(--text-primary); border-bottom-color: var(--ibm-blue); }
+.tabDisabled       { color: var(--text-disabled) !important; cursor: not-allowed; opacity: 0.4; }
+.tabDisabled:hover { color: var(--text-disabled) !important; background: none; }
+
+.status { display: flex; align-items: center; gap: 8px; }
+.dot    { width: 8px; height: 8px; border-radius: 50%; background: var(--ibm-green); animation: pulse 2s infinite; }
+.statusLabel { font-size: 12px; color: var(--text-secondary); font-family: 'IBM Plex Mono', monospace; }

@@ -1,0 +1,70 @@
+.root { padding: 2rem; overflow-y: auto; animation: fadeIn 0.3s ease; }
+
+/* SCORE CARD */
+.scoreCard {
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1.5rem; margin-bottom: 1.5rem;
+  position: relative; overflow: hidden;
+}
+.scoreCard::after {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 4px; height: 100%; background: var(--ibm-blue);
+}
+.scoreHeader { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; padding-left: 8px; }
+.scoreTitle  { font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-disabled); font-family: 'IBM Plex Mono', monospace; }
+.scoreNumber { font-size: 56px; font-weight: 300; color: var(--ibm-blue); font-family: 'IBM Plex Mono', monospace; line-height: 1; }
+.scoreNumber span { font-size: 20px; color: var(--text-secondary); }
+.scoreGrade  { font-size: 12px; font-family: 'IBM Plex Mono', monospace; color: var(--ibm-teal); letter-spacing: 1px; }
+.scoreAge    { font-size: 11px; color: var(--text-disabled); font-family: 'IBM Plex Mono', monospace; margin-top: 4px; }
+.watsonLabel { font-size: 11px; color: var(--text-disabled); margin-top: 4px; font-family: 'IBM Plex Mono', monospace; }
+.barTrack    { height: 4px; background: var(--border); margin-top: 1rem; }
+.barFill     { height: 100%; background: linear-gradient(90deg, var(--ibm-blue), var(--ibm-teal)); transition: width 1.5s cubic-bezier(.4,0,.2,1); }
+
+/* METRICS */
+.metricsGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); margin-bottom: 1.5rem; border: 1px solid var(--border); }
+.metricCell  { background: var(--surface); padding: 1rem; display: flex; flex-direction: column; gap: 6px; }
+.metricName  { font-size: 11px; color: var(--text-disabled); font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.5px; }
+.metricScore { font-size: 22px; font-weight: 300; font-family: 'IBM Plex Mono', monospace; }
+.metricBarTrack { height: 2px; background: var(--border); }
+.metricBarFill  { height: 100%; transition: width 1.2s ease; }
+
+.good { color: var(--ibm-green); background: var(--ibm-green); }
+.warn { color: var(--ibm-yellow); background: var(--ibm-yellow); }
+.bad  { color: var(--ibm-red); background: var(--ibm-red); }
+
+/* Scope color to score vs bar */
+.metricScore.good { color: var(--ibm-green); background: none; }
+.metricScore.warn { color: var(--ibm-yellow); background: none; }
+.metricScore.bad  { color: var(--ibm-red); background: none; }
+
+/* ISSUES */
+.issuesSection { margin-bottom: 1.5rem; }
+.issuesTitle {
+  font-size: 11px; font-weight: 500; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--text-disabled);
+  font-family: 'IBM Plex Mono', monospace; margin-bottom: 0.75rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.tagGrid   { display: flex; flex-wrap: wrap; gap: 4px; }
+.issueTag  {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; font-size: 12px; font-family: 'IBM Plex Mono', monospace;
+  border: 1px solid; margin: 2px; cursor: pointer; transition: opacity 0.15s;
+}
+.issueTag:hover { opacity: 0.7; }
+.sev_high  { border-color: var(--ibm-red);    color: var(--ibm-red);    background: rgba(218,30,40,0.08); }
+.sev_med   { border-color: var(--ibm-yellow); color: var(--ibm-yellow); background: rgba(241,194,27,0.08); }
+.sev_low   { border-color: var(--ibm-teal);   color: var(--ibm-teal);   background: rgba(0,157,154,0.08); }
+.issueDot  { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+/* REPORT */
+.reportCard  { padding: 1rem; background: var(--surface); border: 1px solid var(--border); margin-bottom: 1rem; }
+.reportLabel {
+  font-size: 11px; font-weight: 500; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--text-disabled);
+  font-family: 'IBM Plex Mono', monospace; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.reportLabel::before { content: ''; display: inline-block; width: 8px; height: 8px; background: var(--ibm-blue); }
+.reportText    { font-size: 12px; color: var(--text-secondary); line-height: 1.8; font-family: 'IBM Plex Mono', monospace; }
+.reportComment { color: var(--ibm-blue); }
